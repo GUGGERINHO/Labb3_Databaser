@@ -8,5 +8,5 @@ namespace Labb3_Databaser
 {
     public class GameState
     {
-
     }
+}
