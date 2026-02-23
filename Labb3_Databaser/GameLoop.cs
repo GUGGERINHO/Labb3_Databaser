@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MongoDB.Bson;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
 using System.Linq;
@@ -11,18 +12,48 @@ namespace Labb3_Databaser
 {
     public class GameLoop
     {
+        private bool _initializedFromSave = false;
+        private GameState _gameState;
+        private Database _databse;
+
         private Player _player;
         private LevelData _levelData;
         private int TextCursorPosition = 0;
         private int TimesEnemyAttacked = 0;
         private bool CounterAttack = false;
-        public GameLoop(LevelData levelData, Player player)
+        public GameLoop(LevelData levelData, Player player, GameState gameState, Database database)
         {
+            this._gameState = gameState;
             this._levelData = levelData;
             this._player = player;
+            this._databse = database;
         }
         public void Run()
         {
+            if(_gameState != null && !_initializedFromSave)
+            {
+                _player.Position = _gameState.Player.Position;
+                _player.HealthPoints = _gameState.Player.HealthPoints;
+
+                foreach(var enemy in _levelData.Elements.OfType<Enemy>())
+                {
+                    var savedEnemy = _gameState.Enemies.FirstOrDefault(e => e.Id == enemy.Id);
+                    if (savedEnemy != null)
+                    {
+                        enemy.Position = savedEnemy.Position;
+                        enemy.HealthPoints = savedEnemy.HealthPoints;
+                    }
+                }
+                foreach(var wall in _levelData.Elements.OfType<Wall>())
+                {
+                    var savedWall = _gameState.Walls.FirstOrDefault(w => w.Id == wall.Id);
+                    if (savedWall != null)
+                    {
+                        wall.HasBeenSeen = savedWall.HasBeenSeen;
+                    }
+                }
+                _initializedFromSave = true;
+            }
             bool running = true;
 
             while (running)
@@ -83,21 +114,30 @@ namespace Labb3_Databaser
                                 break;
                             case ConsoleKey.Escape:
                                 Console.SetCursorPosition(0, 20);
-                                Console.WriteLine("Do you want to quit the game?");
+                                Console.WriteLine("Do you want to save and quit the game?");
                                 Console.WriteLine("Yes (Y) No (N)");
                                 while (true)
                                 {
                                     ConsoleKeyInfo escapePress = Console.ReadKey(true);
                                     if (escapePress.Key == ConsoleKey.Y)
                                     {
+                                        var gameState = new GameState
+                                        {
+                                            Id = _gameState?.Id ?? ObjectId.GenerateNewId(),
+                                            Player = _player,
+                                            Enemies = _levelData.Elements.OfType<Enemy>().ToList(),
+                                            Walls = _levelData.Elements.OfType<Wall>().ToList()
+                                        };
+                                        gameState.SaveGame(_databse);
+
                                         running = false;
                                         return;
                                     }
                                     else if (escapePress.Key == ConsoleKey.N)
                                     {
-                                        Console.SetCursorPosition(0, 19);
-                                        Console.Write(new string(' ', Console.WindowWidth));
                                         Console.SetCursorPosition(0, 20);
+                                        Console.Write(new string(' ', Console.WindowWidth));
+                                        Console.SetCursorPosition(0, 21);
                                         Console.Write(new string(' ', Console.WindowWidth));
                                         skipTurn = true;
                                         break;

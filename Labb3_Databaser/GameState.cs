@@ -21,9 +21,5 @@ namespace Labb3_Databaser
         {
             db.GameState.ReplaceOne(g => g.Id == this.Id, this, new MongoDB.Driver.ReplaceOptions { IsUpsert = true });
         }
-        public GameState LoadGame(Database db, ObjectId id)
-        {
-            return db.GameState.Find(g => g.Id == id).FirstOrDefault();
-        }
     }
 }

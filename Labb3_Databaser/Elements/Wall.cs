@@ -1,4 +1,6 @@
-﻿using System;
+﻿using MongoDB.Bson;
+using MongoDB.Bson.Serialization.Attributes;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -9,6 +11,8 @@ namespace Labb3_Databaser
 {
     public class Wall : LevelElement
     {
+        [BsonId]
+        public ObjectId Id { get; set; } = ObjectId.GenerateNewId();
         public Wall(Position position)
         {
             Color = ConsoleColor.White;
