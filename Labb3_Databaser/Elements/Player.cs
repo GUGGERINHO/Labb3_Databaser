@@ -16,6 +16,7 @@ namespace Labb3_Databaser
         public Dice DefenceDice { get; private set; }
         public Player(Position position, PlayerClass playerClass)
         {
+            Class = playerClass;
             Name = playerClass.Name;
             HealthPoints = 100;
             ElementSymbol = playerClass.Symbol[0];

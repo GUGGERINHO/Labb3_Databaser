@@ -31,9 +31,9 @@ namespace Labb3_Databaser
             {
                 var classes = new List<PlayerClass>
                 {
-                    new PlayerClass { Name = "Warrior", Symbol = "W", Color = ConsoleColor.DarkRed},
+                    new PlayerClass { Name = "Warrior", Symbol = "W", Color = ConsoleColor.Yellow},
                     new PlayerClass { Name = "Paladin", Symbol = "P", Color = ConsoleColor.Magenta},
-                    new PlayerClass { Name = "Archer", Symbol = "A", Color = ConsoleColor.DarkGreen}
+                    new PlayerClass { Name = "Mage", Symbol = "M", Color = ConsoleColor.Blue}
                 };
 
                 PlayerClass.InsertMany(classes);
