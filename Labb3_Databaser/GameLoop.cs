@@ -374,6 +374,7 @@ namespace Labb3_Databaser
                         Console.SetCursorPosition(16, 7);
                         Console.WriteLine(" -------------------");
                         Console.ResetColor();
+                        _database.GameState.DeleteMany(_ => true);
                         Environment.Exit(0);
                     }
                 }
@@ -441,6 +442,7 @@ namespace Labb3_Databaser
                     Console.SetCursorPosition(16, 7);
                     Console.WriteLine(" -------------------");
                     Console.ResetColor();
+                    _database.GameState.DeleteMany(_ => true);
                     Environment.Exit(0);
                 }
                 TextCursorPosition += 5;

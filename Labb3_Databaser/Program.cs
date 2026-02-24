@@ -42,6 +42,7 @@ if(existingSave != null)
     }
     else
     {
+        database.GameState.DeleteMany(_ => true);
         level = new LevelData();
         level.Load("Levels/Level1.txt");
 
