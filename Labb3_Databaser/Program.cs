@@ -43,7 +43,7 @@ if(existingSave != null)
     else
     {
         level = new LevelData();
-        level.Load("Levels/Level2.txt");
+        level.Load("Levels/Level1.txt");
 
         var classes = database.PlayerClass.Find(_ => true).ToList();
 

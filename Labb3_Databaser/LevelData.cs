@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Labb3_Databaser.Elements;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -42,6 +43,9 @@ namespace Labb3_Databaser
                             break;
                         case '@':
                             PlayerStart = position;
+                            break;
+                        case 'T':
+                            _elements.Add(new Teleport(position, "Levels/Level2.txt"));
                             break;
                         default:
                             break;

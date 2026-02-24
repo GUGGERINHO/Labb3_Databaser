@@ -1,4 +1,5 @@
-﻿using MongoDB.Bson;
+﻿using Labb3_Databaser.Elements;
+using MongoDB.Bson;
 using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
@@ -165,6 +166,13 @@ namespace Labb3_Databaser
                 if (!IsWallBlocked(newPlayerPos) && !EnemyCollision(newPlayerPos))
                 {
                     _player.Position = newPlayerPos;
+
+                    var teleport = _levelData.Elements.OfType<Teleport>().FirstOrDefault(t => t.Position == _player.Position);
+                    if (teleport != null)
+                    {
+                        LoadLevel(teleport.TargetLevelPath);
+                        continue;
+                    }
                 }
                 else if (!IsWallBlocked(newPlayerPos))
                 {
@@ -243,6 +251,13 @@ namespace Labb3_Databaser
             }
             _player.IsVisible = true;
             _player.HasBeenSeen = true;
+        }
+        private void LoadLevel(string path)
+        {
+            _levelData = new LevelData();
+            _levelData.Load(path);
+            _player.Position = _levelData.PlayerStart;
+            Console.Clear();
         }
         public void EnemyAttacksPlayer(Enemy enemy)
         {
