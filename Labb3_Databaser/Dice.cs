@@ -1,4 +1,5 @@
-﻿using System;
+﻿using MongoDB.Bson.Serialization.Attributes;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
@@ -10,9 +11,12 @@ namespace Labb3_Databaser
 {
     public class Dice
     {
-        private readonly int _numberOfDice;
-        private readonly int _sidePerDice;
-        private readonly int _modifier;
+        public int _numberOfDice {  get; set; }
+        public int _sidePerDice {  get; set; }
+        public int _modifier {  get; set; }
+
+        public Dice() { }
+
         public Dice(int numberOfDice, int sidePerDice, int modifier)
         {
             _numberOfDice = numberOfDice;

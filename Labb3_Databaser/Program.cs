@@ -5,7 +5,7 @@ using System;
 using System.Xml.Serialization;
 
 Database database = new Database();
-var existingSave = database.GameState.Find(_ => true).FirstOrDefault();
+var existingSave = database.GameState.Find(_ => true).SortByDescending(g => g.LastSaved).FirstOrDefault();
 
 GameState currentGame = null;
 Player player;

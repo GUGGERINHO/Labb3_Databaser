@@ -87,6 +87,8 @@ namespace Labb3_Databaser
                 }
                 Console.SetCursorPosition(0, 18);
                 Console.WriteLine($"Health: {_player.HealthPoints}");
+                Console.SetCursorPosition(0, 23);
+                Console.WriteLine($"Press Escape to save and exit the game                Use Arrow keys to move around and Space button to stand still");
 
                 while (!validInput)
                 {

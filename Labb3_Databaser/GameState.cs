@@ -16,6 +16,7 @@ namespace Labb3_Databaser
         public Player Player { get; set; }
         public List<Enemy> Enemies { get; set; }
         public List<Wall> Walls { get; set; }
+        public DateTime LastSaved { get; set; } = DateTime.Now;
 
         public void SaveGame(Database db)
         {
