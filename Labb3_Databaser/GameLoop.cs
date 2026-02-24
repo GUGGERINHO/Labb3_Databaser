@@ -1,4 +1,5 @@
 ﻿using MongoDB.Bson;
+using MongoDB.Driver;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
@@ -14,7 +15,7 @@ namespace Labb3_Databaser
     {
         private bool _initializedFromSave = false;
         private GameState _gameState;
-        private Database _databse;
+        private Database _database;
 
         private Player _player;
         private LevelData _levelData;
@@ -26,7 +27,7 @@ namespace Labb3_Databaser
             this._gameState = gameState;
             this._levelData = levelData;
             this._player = player;
-            this._databse = database;
+            this._database = database;
         }
         public void Run()
         {
@@ -123,6 +124,11 @@ namespace Labb3_Databaser
                                     ConsoleKeyInfo escapePress = Console.ReadKey(true);
                                     if (escapePress.Key == ConsoleKey.Y)
                                     {
+                                        var existingSave = _database.GameState.Find(_ => true).FirstOrDefault();
+                                        if (existingSave != null)
+                                        {
+                                            _database.GameState.DeleteOne(g => g.Id == existingSave.Id);
+                                        }
                                         var gameState = new GameState
                                         {
                                             Id = _gameState?.Id ?? ObjectId.GenerateNewId(),
@@ -130,7 +136,7 @@ namespace Labb3_Databaser
                                             Enemies = _levelData.Elements.OfType<Enemy>().ToList(),
                                             Walls = _levelData.Elements.OfType<Wall>().ToList()
                                         };
-                                        gameState.SaveGame(_databse);
+                                        gameState.SaveGame(_database);
 
                                         running = false;
                                         return;
